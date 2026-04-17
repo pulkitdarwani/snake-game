@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eight-Direction Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Eight-Direction Snake</h1>
+      <div class="hud">
+        <p>Score: <span id="score">0</span></p>
+        <p>Best: <span id="best-score">0</span></p>
+      </div>
+      <label class="mode-control" for="boundary-mode">
+        Boundary:
+        <select id="boundary-mode">
+          <option value="wrap">Wrap</option>
+          <option value="wall">Wall</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="board-wrap">
+      <!-- <canvas id="game-canvas" width="600" height="600" aria-label="Snake game board"></canvas> -->
+      <div id="game-over-overlay" class="overlay hidden" role="status" aria-live="polite">
+        <h2>Game Over</h2>
+        <p>Your score: <span id="final-score">0</span></p>
+        <p>Press <strong>R</strong> to restart</p>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <p>Use arrow keys to move.</p>
+      <p>Hold two arrows for diagonal movement.</p>
+      <p>Press <strong>R</strong> to restart at any time.</p>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

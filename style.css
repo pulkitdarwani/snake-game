@@ -1,0 +1,130 @@
+:root {
+  --bg-1: #f4efe7;
+  --bg-2: #e5d7c5;
+  --panel: #fff9f0;
+  --ink: #2f251d;
+  --snake: #1d7f47;
+  --snake-head: #0f5b2f;
+  --food: #db4d3f;
+  --accent: #a55c1b;
+  --grid-border: #8f7f70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 15% 15%, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.app {
+  width: min(92vw, 720px);
+  margin: 2rem auto;
+  padding: 1.1rem;
+  background: var(--panel);
+  border: 2px solid var(--grid-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.topbar h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.hud {
+  display: flex;
+  gap: 1rem;
+  font-weight: 700;
+}
+
+.hud p {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.mode-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.mode-control select {
+  border: 1px solid var(--grid-border);
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.board-wrap {
+  position: relative;
+  margin-top: 0.9rem;
+}
+
+#game-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid var(--grid-border);
+  border-radius: 8px;
+  background: #fefefe;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: rgba(47, 37, 29, 0.72);
+  color: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.overlay h2 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.overlay p {
+  margin: 0.2rem 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--grid-border);
+  color: #4a3e34;
+}
+
+.controls p {
+  margin: 0.3rem 0;
+}
+
+strong {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .app {
+    margin: 1rem auto;
+    padding: 0.8rem;
+  }
+
+  .hud {
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+}
