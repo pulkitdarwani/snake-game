@@ -45,7 +45,8 @@ const game = {
   tickMs: INITIAL_TICK_MS,
   lastTickTime: performance.now(),
   gameOver: false,
-  boundaryMode: "wrap"
+  boundaryMode: "wrap",
+  flashUntil: 0
 };
 
 bestScoreEl.textContent = String(game.bestScore);
@@ -141,6 +142,7 @@ function stepGame() {
     }
 
     game.food = spawnFood();
+    game.flashUntil = performance.now() + 200;
     updateHud();
   } else {
     game.snake.pop();
@@ -292,7 +294,7 @@ function render() {
 }
 
 function drawBoard() {
-  ctx.fillStyle = "#f6f3ec";
+  ctx.fillStyle = performance.now() < game.flashUntil ? "#d4f0e0" : "#f6f3ec";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.strokeStyle = "#e6ddd3";
